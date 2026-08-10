@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Diskon - Admin Savanna</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="sidebar admin">
+        <h2>Admin Panel</h2>
+        <ul>
+            <li><a href="dashboarduser.html">Dashboard</a></li>
+            <li><a href="kelolaproduk.html">Kelola Produk</a></li>
+            <li><a href="kelolakategori.html">Kelola Kategori</a></li>
+            <li><a href="kelolapelanggan.html">Kelola Pelanggan</a></li>
+            <li><a href="kelolapenjualan.html">Kelola Penjualan</a></li>
+            <li><a href="keloladiskon.html" class="active">Kelola Diskon</a></li>
+            <li><a href="kelolauser.html">Kelola User</a></li>
+            <li><a href="laporan.html">Laporan</a></li>
+            <li><a href="../index.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h1>Kelola Diskon / Voucher</h1>
+        <button class="btn-primary" onclick="openModal()">+ Tambah Diskon</button>
+
+        <!-- Tabel Diskon -->
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Kode Diskon</th>
+                    <th>Jenis</th>
+                    <th>Nilai</th>
+                    <th>Min. Belanja</th>
+                    <th>Berlaku Sampai</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="diskonTable">
+                <tr>
+                    <td>1</td>
+                    <td>SAVANNA10</td>
+                    <td>Persentase</td>
+                    <td>10%</td>
+                    <td>Rp 100.000</td>
+                    <td>31-12-2026</td>
+                    <td><span class="badge aktif">Aktif</span></td>
+                    <td>
+                        <button class="btn-edit" onclick="editDiskon(this)">Edit</button>
+                        <button class="btn-delete">Hapus</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>GRATISONGKIR</td>
+                    <td>Gratis Ongkir</td>
+                    <td>Rp 0</td>
+                    <td>Rp 200.000</td>
+                    <td>30-11-2026</td>
+                    <td><span class="badge nonaktif">Nonaktif</span></td>
+                    <td>
+                        <button class="btn-edit" onclick="editDiskon(this)">Edit</button>
+                        <button class="btn-delete">Hapus</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal Form Tambah/Edit Diskon -->
+    <div id="diskonModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Tambah Diskon</h2>
+            <form id="diskonForm">
+                <div class="form-group">
+                    <label>Kode Diskon</label>
+                    <input type="text" id="kodeDiskon" placeholder="Contoh: HEMAT20" required>
+                </div>
+                <div class="form-group">
+                    <label>Jenis Diskon</label>
+                    <select id="jenisDiskon" required>
+                        <option value="Persentase">Persentase %</option>
+                        <option value="Nominal">Potongan Rp</option>
+                        <option value="Gratis Ongkir">Gratis Ongkir</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nilai</label>
+                    <input type="number" id="nilaiDiskon" placeholder="10 atau 50000" required>
+                </div>
+                <div class="form-group">
+                    <label>Minimum Belanja</label>
+                    <input type="number" id="minBelanja" placeholder="100000">
+                </div>
+                <div class="form-group">
+                    <label>Berlaku Sampai</label>
+                    <input type="date" id="tglBerlaku" required>
+                </div>
+                <button type="submit" class="btn-primary">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Modal buka tutup
+        function openModal() {
+            document.getElementById('diskonModal').style.display = 'block';
+            document.getElementById('modalTitle').innerText = 'Tambah Diskon';
+            document.getElementById('diskonForm').reset();
+        }
+        function closeModal() {
+            document.getElementById('diskonModal').style.display = 'none';
+        }
+        function editDiskon(btn) {
+            openModal();
+            document.getElementById('modalTitle').innerText = 'Edit Diskon';
+            // nanti bisa diisi data dari baris tabel
+        }
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('diskonModal')) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

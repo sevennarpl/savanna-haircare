@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Kategori - Admin Savanna</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="sidebar admin">
+        <h2>Admin Panel</h2>
+        <ul>
+            <li><a href="dashboarduser.html">Dashboard</a></li>
+            <li><a href="kelolaproduk.html">Kelola Produk</a></li>
+            <li><a href="kelolakategori.html" class="active">Kelola Kategori</a></li>
+            <li><a href="kelolapelanggan.html">Kelola Pelanggan</a></li>
+            <li><a href="kelolapenjualan.html">Kelola Penjualan</a></li>
+            <li><a href="keloladiskon.html">Kelola Diskon</a></li>
+            <li><a href="kelolauser.html">Kelola User</a></li>
+            <li><a href="laporan.html">Laporan</a></li>
+            <li><a href="../index.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h1>Kelola Kategori Produk</h1>
+        <button class="btn-primary" onclick="openModal()">+ Tambah Kategori</button>
+
+        <!-- Tabel Kategori -->
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Kategori</th>
+                    <th>Deskripsi</th>
+                    <th>Jumlah Produk</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="kategoriTable">
+                <tr>
+                    <td>1</td>
+                    <td>Shampoo</td>
+                    <td>Perawatan rambut rontok & ketombe</td>
+                    <td>12</td>
+                    <td>
+                        <button class="btn-edit" onclick="editKategori(this)">Edit</button>
+                        <button class="btn-delete">Hapus</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Conditioner</td>
+                    <td>Pelembut & penutrisi rambut</td>
+                    <td>8</td>
+                    <td>
+                        <button class="btn-edit" onclick="editKategori(this)">Edit</button>
+                        <button class="btn-delete">Hapus</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Serum Rambut</td>
+                    <td>Vitamin untuk pertumbuhan rambut</td>
+                    <td>5</td>
+                    <td>
+                        <button class="btn-edit" onclick="editKategori(this)">Edit</button>
+                        <button class="btn-delete">Hapus</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal Form Tambah/Edit Kategori -->
+    <div id="kategoriModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Tambah Kategori</h2>
+            <form id="kategoriForm">
+                <div class="form-group">
+                    <label>Nama Kategori</label>
+                    <input type="text" id="namaKategori" placeholder="Contoh: Masker Rambut" required>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <textarea id="deskripsiKategori" rows="3" placeholder="Jelaskan kategori ini..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Modal buka tutup
+        function openModal() {
+            document.getElementById('kategoriModal').style.display = 'block';
+            document.getElementById('modalTitle').innerText = 'Tambah Kategori';
+            document.getElementById('kategoriForm').reset();
+        }
+        function closeModal() {
+            document.getElementById('kategoriModal').style.display = 'none';
+        }
+        function editKategori(btn) {
+            openModal();
+            document.getElementById('modalTitle').innerText = 'Edit Kategori';
+            let row = btn.parentElement.parentElement;
+            document.getElementById('namaKategori').value = row.cells[1].innerText;
+            document.getElementById('deskripsiKategori').value = row.cells[2].innerText;
+        }
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('kategoriModal')) {
+                closeModal();
+            }
+        }
+        // Prevent submit reload
+        document.getElementById('kategoriForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            alert('Data kategori disimpan!');
+            closeModal();
+        })
+    </script>
+</body>
+</html>

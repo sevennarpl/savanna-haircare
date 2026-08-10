@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Pelanggan - Admin Savanna</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="sidebar admin">
+        <h2>Admin Panel</h2>
+        <ul>
+            <li><a href="dashboarduser.html">Dashboard</a></li>
+            <li><a href="kelolaproduk.html">Kelola Produk</a></li>
+            <li><a href="kelolakategori.html">Kelola Kategori</a></li>
+            <li><a href="kelolapelanggan.html" class="active">Kelola Pelanggan</a></li>
+            <li><a href="kelolapenjualan.html">Kelola Penjualan</a></li>
+            <li><a href="keloladiskon.html">Kelola Diskon</a></li>
+            <li><a href="kelolauser.html">Kelola User</a></li>
+            <li><a href="laporan.html">Laporan</a></li>
+            <li><a href="../index.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h1>Kelola Data Pelanggan</h1>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Lengkap</th>
+                    <th>Email</th>
+                    <th>No HP</th>
+                    <th>Tanggal Daftar</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="pelangganTable">
+                <tr>
+                    <td>1</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>/td>
+                    <td><span class="badge aktif">Aktif</span></td>
+                    <td>
+                        <button class="btn-edit">Detail</button>
+                        <button class="btn-delete">Blokir</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Budi Santoso</td>
+                    <td>budi@gmail.com</td>
+                    <td>089876543210</td>
+                    <td>07-08-2026</td>
+                    <td><span class="badge aktif">Aktif</span></td>
+                    <td>
+                        <button class="btn-edit">Detail</button>
+                        <button class="btn-delete">Blokir</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

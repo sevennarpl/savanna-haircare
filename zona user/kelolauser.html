@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola User Admin - Savanna</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="sidebar admin">
+        <h2>Admin Panel</h2>
+        <ul>
+            <li><a href="dashboarduser.html">Dashboard</a></li>
+            <li><a href="kelolaproduk.html">Kelola Produk</a></li>
+            <li><a href="kelolakategori.html">Kelola Kategori</a></li>
+            <li><a href="kelolapelanggan.html">Kelola Pelanggan</a></li>
+            <li><a href="kelolapenjualan.html">Kelola Penjualan</a></li>
+            <li><a href="keloladiskon.html">Kelola Diskon</a></li>
+            <li><a href="kelolauser.html" class="active">Kelola User</a></li>
+            <li><a href="laporan.html">Laporan</a></li>
+            <li><a href="../index.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h1>Kelola User Admin</h1>
+        <button class="btn-primary" onclick="openModal()">+ Tambah User</button>
+
+        <!-- Tabel User -->
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="userTable">
+                <tr>
+                    <td>1</td>
+                    <td>Admin Utama</td>
+                    <td>admin</td>
+                    <td>admin@savanna.com</td>
+                    <td><span class="badge admin">Super Admin</span></td>
+                    <td><span class="badge aktif">Aktif</span></td>
+                    <td>
+                        <button class="btn-edit" onclick="editUser(this)">Edit</button>
+                        <button class="btn-delete">Hapus</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Rina CS</td>
+                    <td>rina_cs</td>
+                    <td>rina@savanna.com</td>
+                    <td><span class="badge cs">Customer Service</span></td>
+                    <td><span class="badge aktif">Aktif</span></td>
+                    <td>
+                        <button class="btn-edit" onclick="editUser(this)">Edit</button>
+                        <button class="btn-delete">Hapus</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal Form Tambah/Edit User -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Tambah User</h2>
+            <form id="userForm">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="namaUser" placeholder="Masukkan nama" required>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="emailUser" placeholder="email@domain.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="passwordUser" placeholder="Min. 6 karakter">
+                </div>
+                <div class="form-group">
+                    <label>Role / Jabatan</label>
+                    <select id="roleUser" required>
+                        <option value="Super Admin">Super Admin</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Customer Service">Customer Service</option>
+                        <option value="Gudang">Staff Gudang</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="statusUser">
+                        <option value="Aktif">Aktif</option>
+                        <option value="Nonaktif">Nonaktif</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Modal
+        function openModal() {
+            document.getElementById('userModal').style.display = 'block';
+            document.getElementById('modalTitle').innerText = 'Tambah User';
+            document.getElementById('userForm').reset();
+        }
+        function closeModal() {
+            document.getElementById('userModal').style.display = 'none';
+        }
+        function editUser(btn) {
+            openModal();
+            document.getElementById('modalTitle').innerText = 'Edit User';
+            let row = btn.parentElement.parentElement;
+            document.getElementById('namaUser').value = row.cells[1].innerText;
+            document.getElementById('username').value = row.cells[2].innerText;
+            document.getElementById('emailUser').value = row.cells[3].innerText;
+        }
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('userModal')) {
+                closeModal();
+            }
+        }
+        document.getElementById('userForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            alert('Data user disimpan!');
+            closeModal();
+        })
+    </script>
+</body>
+</html>
