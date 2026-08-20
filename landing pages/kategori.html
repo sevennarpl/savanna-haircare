@@ -1,147 +1,52 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>Kategori - Savanna Haircare</title>
 
-    <title>Kategori - Savana Haircare</title>
-
-    <link
-        rel="stylesheet"
-        href="../assets/css/style.css"
-    >
-
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-
 
 <body>
 
-
-<!-- NAVBAR -->
-
 <header class="navbar">
+    <div class="container nav-wrapper">
 
-    <div class="container nav-container">
-
-        <a
-            href="../index.html"
-            class="logo"
-        >
-
-            <div class="logo-symbol">
-                ✿
-            </div>
-
+        <a href="../index.html" class="logo">
+            <div class="logo-symbol">S</div>
             <div class="logo-text">
-                <strong>SAVANA</strong>
-                <span>HAIRCARE</span>
+                <strong>SAVANNA</strong>
+                <small>HAIRCARE</small>
             </div>
-
         </a>
 
+        <button class="nav-toggle">☰</button>
 
-        <button
-            class="nav-toggle"
-            aria-label="Buka menu"
-            aria-expanded="false"
-        >
-            ☰
-        </button>
-
-
-        <nav class="nav-menu">
-
-            <a
-                href="../index.html"
-                class="nav-link"
-            >
-                Beranda
-            </a>
-
-            <a
-                href="kategori.html"
-                class="nav-link active"
-            >
-                Kategori
-            </a>
-
-            <a
-                href="produk.html"
-                class="nav-link"
-            >
-                Produk
-            </a>
-
-            <a
-                href="faq.html"
-                class="nav-link"
-            >
-                FAQ
-            </a>
-
-            <a
-                href="kontak.html"
-                class="nav-link"
-            >
-                Kontak
-            </a>
-
-            <a
-                href="legalitas.html"
-                class="nav-link"
-            >
-                Legalitas
-            </a>
-
-        </nav>
-
-
-        <div class="nav-actions">
-
-            <a
-                href="loginpelanggan.html"
-                class="btn btn-outline"
-            >
-                Pelanggan
-            </a>
-
-            <a
-                href="loginuser.html"
-                class="btn btn-primary"
-            >
-                Login User
-            </a>
-
-        </div>
+        <ul class="nav-menu">
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="kategori.html">Kategori</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+            <li><a href="legalitas.html">Legalitas</a></li>
+            <li><a href="loginpelanggan.html">Login Pelanggan</a></li>
+            <li><a href="loginuser.html">Login User</a></li>
+        </ul>
 
     </div>
-
 </header>
 
-
-<!-- PAGE HEADER -->
 
 <section class="page-header">
 
     <div class="container">
 
-        <span class="section-label">
-            SAVANA HAIRCARE
-        </span>
+        <h1>Kategori Produk</h1>
 
-        <h1>
-            Kategori Produk
-        </h1>
-
-        <p>
-            Temukan berbagai kategori perawatan rambut
-            sesuai kebutuhanmu.
+        <p class="breadcrumb">
+            Beranda / Kategori
         </p>
 
     </div>
@@ -149,116 +54,50 @@
 </section>
 
 
-<!-- CATEGORY -->
-
 <section class="section">
 
     <div class="container">
 
-        <div class="category-grid">
+        <div class="section-header">
+            <span>Koleksi Savanna</span>
+            <h2>Temukan Kategori Sesuai Kebutuhan</h2>
+        </div>
 
+        <div class="card-grid">
 
-            <article class="category-card">
-
-                <div class="category-icon">
-                    ◉
-                </div>
-
-                <h3>
-                    Shampoo
-                </h3>
-
+            <a href="produk.html" class="card category-card">
+                <div class="category-icon">🧴</div>
+                <h3>Shampoo</h3>
                 <p>
-                    Produk untuk membantu membersihkan
-                    rambut dan kulit kepala dalam
-                    perawatan sehari-hari.
+                    Produk untuk membersihkan rambut dan kulit kepala.
                 </p>
+            </a>
 
-                <a
-                    href="produk.html?kategori=shampoo"
-                    class="category-link"
-                >
-                    Lihat Produk →
-                </a>
-
-            </article>
-
-
-            <article class="category-card">
-
-                <div class="category-icon">
-                    ✦
-                </div>
-
-                <h3>
-                    Conditioner
-                </h3>
-
+            <a href="produk.html" class="card category-card">
+                <div class="category-icon">💧</div>
+                <h3>Hair Serum</h3>
                 <p>
-                    Membantu menjaga rambut agar terasa
-                    lembut dan lebih mudah diatur.
+                    Perawatan tambahan untuk rambut yang lebih lembut
+                    dan berkilau.
                 </p>
+            </a>
 
-                <a
-                    href="produk.html?kategori=conditioner"
-                    class="category-link"
-                >
-                    Lihat Produk →
-                </a>
-
-            </article>
-
-
-            <article class="category-card">
-
-                <div class="category-icon">
-                    ✧
-                </div>
-
-                <h3>
-                    Hair Serum
-                </h3>
-
+            <a href="produk.html" class="card category-card">
+                <div class="category-icon">🥑</div>
+                <h3>Hair Treatment</h3>
                 <p>
-                    Perawatan tambahan untuk membantu
-                    memberikan tampilan rambut lebih
-                    berkilau dan terawat.
+                    Produk perawatan intensif untuk membantu menjaga
+                    kesehatan rambut.
                 </p>
+            </a>
 
-                <a
-                    href="produk.html?kategori=serum"
-                    class="category-link"
-                >
-                    Lihat Produk →
-                </a>
-
-            </article>
-
-
-            <article class="category-card">
-
-                <div class="category-icon">
-                    ♡
-                </div>
-
-                <h3>
-                    Hair Mask
-                </h3>
-
+            <a href="produk.html" class="card category-card">
+                <div class="category-icon">🌿</div>
+                <h3>Natural Care</h3>
                 <p>
-                    Perawatan intensif untuk membantu
-                    menjaga kelembutan rambut.
+                    Koleksi produk dengan inspirasi bahan alami.
                 </p>
-
-                <a
-                    href="produk.html?kategori=mask"
-                    class="category-link"
-                >
-                    Lihat Produk →
-                </a>
-
-            </article>
-
+            </a>
 
         </div>
 
@@ -267,22 +106,12 @@
 </section>
 
 
-<!-- FOOTER -->
-
 <footer class="footer">
 
     <div class="container">
 
         <div class="footer-bottom">
-
-            <span>
-                © 2026 Savana Haircare.
-            </span>
-
-            <span>
-                Haircare for Everyday Confidence
-            </span>
-
+            &copy; 2026 Savanna Haircare.
         </div>
 
     </div>
@@ -293,5 +122,4 @@
 <script src="../assets/js/main.js"></script>
 
 </body>
-
 </html>

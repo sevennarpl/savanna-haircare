@@ -3,143 +3,448 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola User Admin - Savanna</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
-    <div class="sidebar admin">
-        <h2>Admin Panel</h2>
-        <ul>
-            <li><a href="dashboarduser.html">Dashboard</a></li>
-            <li><a href="kelolaproduk.html">Kelola Produk</a></li>
-            <li><a href="kelolakategori.html">Kelola Kategori</a></li>
-            <li><a href="kelolapelanggan.html">Kelola Pelanggan</a></li>
-            <li><a href="kelolapenjualan.html">Kelola Penjualan</a></li>
-            <li><a href="keloladiskon.html">Kelola Diskon</a></li>
-            <li><a href="kelolauser.html" class="active">Kelola User</a></li>
-            <li><a href="laporan.html">Laporan</a></li>
-            <li><a href="../index.html">Logout</a></li>
-        </ul>
-    </div>
 
-    <div class="main-content">
-        <h1>Kelola User Admin</h1>
-        <button class="btn-primary" onclick="openModal()">+ Tambah User</button>
+    <title>Kelola User - Savanna Haircare</title>
 
-        <!-- Tabel User -->
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Nama</th>
-                    <th>Username</th>
-                    <th>Email</th>
-                    <th>Role</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody id="userTable">
-                <tr>
-                    <td>1</td>
-                    <td>Admin Utama</td>
-                    <td>admin</td>
-                    <td>admin@savanna.com</td>
-                    <td><span class="badge admin">Super Admin</span></td>
-                    <td><span class="badge aktif">Aktif</span></td>
-                    <td>
-                        <button class="btn-edit" onclick="editUser(this)">Edit</button>
-                        <button class="btn-delete">Hapus</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Rina CS</td>
-                    <td>rina_cs</td>
-                    <td>rina@savanna.com</td>
-                    <td><span class="badge cs">Customer Service</span></td>
-                    <td><span class="badge aktif">Aktif</span></td>
-                    <td>
-                        <button class="btn-edit" onclick="editUser(this)">Edit</button>
-                        <button class="btn-delete">Hapus</button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+    <link rel="stylesheet" href="../zona user/css/style.css">
 
-    <!-- Modal Form Tambah/Edit User -->
-    <div id="userModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
-            <h2 id="modalTitle">Tambah User</h2>
-            <form id="userForm">
-                <div class="form-group">
-                    <label>Nama Lengkap</label>
-                    <input type="text" id="namaUser" placeholder="Masukkan nama" required>
-                </div>
-                <div class="form-group">
-                    <label>Username</label>
-                    <input type="text" id="username" placeholder="username" required>
-                </div>
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" id="emailUser" placeholder="email@domain.com" required>
-                </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" id="passwordUser" placeholder="Min. 6 karakter">
-                </div>
-                <div class="form-group">
-                    <label>Role / Jabatan</label>
-                    <select id="roleUser" required>
-                        <option value="Super Admin">Super Admin</option>
-                        <option value="Admin">Admin</option>
-                        <option value="Customer Service">Customer Service</option>
-                        <option value="Gudang">Staff Gudang</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Status</label>
-                    <select id="statusUser">
-                        <option value="Aktif">Aktif</option>
-                        <option value="Nonaktif">Nonaktif</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn-primary">Simpan</button>
-            </form>
-        </div>
-    </div>
-
-    <script src="../assets/js/main.js"></script>
-    <script>
-        // Modal
-        function openModal() {
-            document.getElementById('userModal').style.display = 'block';
-            document.getElementById('modalTitle').innerText = 'Tambah User';
-            document.getElementById('userForm').reset();
+    <style>
+        .dashboard-content {
+            padding: 25px;
         }
-        function closeModal() {
-            document.getElementById('userModal').style.display = 'none';
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
         }
-        function editUser(btn) {
-            openModal();
-            document.getElementById('modalTitle').innerText = 'Edit User';
-            let row = btn.parentElement.parentElement;
-            document.getElementById('namaUser').value = row.cells[1].innerText;
-            document.getElementById('username').value = row.cells[2].innerText;
-            document.getElementById('emailUser').value = row.cells[3].innerText;
+
+        .content-header h3 {
+            margin: 0;
+            color: #333;
         }
-        window.onclick = function(event) {
-            if (event.target == document.getElementById('userModal')) {
-                closeModal();
+
+        .content-header p {
+            margin-top: 5px;
+            color: #777;
+        }
+
+        .btn-tambah {
+            background: #8b5e3c;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-tambah:hover {
+            background: #70482e;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow-x: auto;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th,
+        table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        table th {
+            background: #8b5e3c;
+            color: white;
+        }
+
+        table tr:hover {
+            background: #faf7f4;
+        }
+
+        .btn-edit {
+            background: #3498db;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .btn-hapus {
+            background: #e74c3c;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .level-admin {
+            color: #8b5e3c;
+            font-weight: bold;
+        }
+
+        .level-user {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
             }
+
+            .dashboard-user span {
+                display: none;
+            }
+
         }
-        document.getElementById('userForm').addEventListener('submit', function(e){
-            e.preventDefault();
-            alert('Data user disimpan!');
-            closeModal();
-        })
-    </script>
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="userSidebar">
+
+        <div class="sidebar-brand">
+            <a href="dashboarduser.html" class="logo">
+                <span>SAVANNA</span>
+                <small>HAIRCARE</small>
+            </a>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <div class="sidebar-title">MENU UTAMA</div>
+
+            <a href="dashboarduseruser.html">
+                <span class="sidebar-icon">📊</span>
+                Dashboard
+            </a>
+
+            <a href="kelolauser.html" class="active">
+                <span class="sidebar-icon">👤</span>
+                Kelola User
+            </a>
+
+            <a href="kelolapelanggan.html">
+                <span class="sidebar-icon">👥</span>
+                Pelanggan
+            </a>
+
+            <a href="kelolakategori.html">
+                <span class="sidebar-icon">📁</span>
+                Kategori
+            </a>
+
+            <a href="kelolaproduk.html">
+                <span class="sidebar-icon">📦</span>
+                Produk
+            </a>
+
+            <a href="kelolapenjualan.html">
+                <span class="sidebar-icon">🛒</span>
+                Penjualan
+            </a>
+
+            <a href="keloladiskon.html">
+                <span class="sidebar-icon">🏷️</span>
+                Diskon
+            </a>
+
+
+            <div class="sidebar-title">AKUN</div>
+
+            <a href="../index.html">
+                <span class="sidebar-icon">🌐</span>
+                Website
+            </a>
+
+            <a href="loginuser.html">
+                <span class="sidebar-icon">🚪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <button
+                class="sidebar-toggle"
+                id="sidebarToggle"
+                type="button">
+                ☰
+            </button>
+
+            <h2>Kelola User</h2>
+
+            <div class="dashboard-user">
+
+                <span>Administrator</span>
+
+                <div class="user-avatar">
+                    A
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+        <div class="dashboard-content">
+
+            <div class="content-header">
+
+                <div>
+                    <h3>Data User</h3>
+                    <p>Kelola pengguna Savanna Haircare</p>
+                </div>
+
+                <a href="tambahuser.html" class="btn-tambah">
+                    + Tambah User
+                </a>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchUser"
+                    placeholder="Cari nama, username, atau level...">
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="table-container">
+
+                <table id="userTable">
+
+                    <thead>
+
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Username</th>
+                            <th>Level</th>
+                            <th>Aksi</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>1</td>
+                            <td>Administrator</td>
+                            <td>admin</td>
+                            <td>
+                                <span class="level-admin">
+                                    Administrator
+                                </span>
+                            </td>
+
+                            <td>
+                                <a href="edituser.html" class="btn-edit">
+                                    Edit
+                                </a>
+
+                                <a href="#" class="btn-hapus"
+                                   onclick="hapusUser(event, 'Administrator')">
+                                    Hapus
+                                </a>
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td>2</td>
+                            <td>sevenna</td>
+                            <td>sevenna</td>
+                            
+
+                            <td>
+                                <span class="level-user">
+                                    User
+                                </span>
+                            </td>
+
+                            <td>
+                                <a href="edituser.html" class="btn-edit">
+                                    Edit
+                                </a>
+
+                                <a href="#" class="btn-hapus"
+                                   onclick="hapusUser(event, 'Andi')">
+                                    Hapus
+                                </a>
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td>3</td>
+                            <td>maya</td>
+                            <td>maya</td>
+
+                            <td>
+                                <span class="level-user">
+                                    User
+                                </span>
+                            </td>
+
+                            <td>
+                                <a href="edituser.html" class="btn-edit">
+                                    Edit
+                                </a>
+
+                                <a href="#" class="btn-hapus"
+                                   onclick="hapusUser(event, 'Siti')">
+                                    Hapus
+                                </a>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* ==============================
+       SIDEBAR
+    ============================== */
+
+    const toggle = document.getElementById("sidebarToggle");
+    const sidebar = document.getElementById("userSidebar");
+
+    if (toggle && sidebar) {
+
+        toggle.addEventListener("click", function () {
+
+            sidebar.classList.toggle("show");
+
+        });
+
+    }
+
+
+    /* ==============================
+       SEARCH USER
+    ============================== */
+
+    const search = document.getElementById("searchUser");
+    const table = document.getElementById("userTable");
+
+    if (search && table) {
+
+        search.addEventListener("keyup", function () {
+
+            const keyword = search.value.toLowerCase();
+
+            const rows = table
+                .querySelectorAll("tbody tr");
+
+            rows.forEach(function (row) {
+
+                const text =
+                    row.innerText.toLowerCase();
+
+                if (text.includes(keyword)) {
+
+                    row.style.display = "";
+
+                } else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+        });
+
+    }
+
+});
+
+
+/* ==============================
+   HAPUS USER
+============================== */
+
+function hapusUser(event, nama) {
+
+    event.preventDefault();
+
+    const yakin = confirm(
+        "Apakah kamu yakin ingin menghapus user " +
+        nama +
+        "?"
+    );
+
+    if (yakin) {
+
+        alert(
+            "User " + nama +
+            " berhasil dihapus."
+        );
+
+    }
+
+}
+
+</script>
+
 </body>
 </html>

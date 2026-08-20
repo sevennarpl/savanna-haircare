@@ -2,31 +2,283 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard Admin - Savanna</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard User - Savanna Haircare</title>
+
+    <link rel="stylesheet" href="../zona user/css/style.css">
 </head>
-<body>
-    <div class="sidebar admin">
-        <h2>Admin Panel</h2>
-        <ul>
-            <li><a href="dashboarduser.html" class="active">Dashboard</a></li>
-            <li><a href="kelolaproduk.html">Kelola Produk</a></li>
-            <li><a href="kelolakategori.html">Kelola Kategori</a></li>
-            <li><a href="kelolapelanggan.html">Kelola Pelanggan</a></li>
-            <li><a href="kelolapenjualan.html">Kelola Penjualan</a></li>
-            <li><a href="keloladiskon.html">Kelola Diskon</a></li>
-            <li><a href="kelolauser.html">Kelola User</a></li>
-            <li><a href="laporan.html">Laporan</a></li>
-            <li><a href="../index.html">Logout</a></li>
-        </ul>
-    </div>
-    <div class="main-content">
-        <h1>Dashboard Admin</h1>
-        <div class="card-container">
-            <div class="card"><h3>Total Produk</h3><p>0</p></div>
-            <div class="card"><h3>Total Pelanggan</h3><p>0</p></div>
-            <div class="card"><h3>Total Penjualan</h3><p>Rp 0</p></div>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="userSidebar">
+
+        <div class="sidebar-brand">
+            <a href="../index.html" class="logo">
+                <span>SAVANNA</span>
+                <small>HAIRCARE</small>
+            </a>
         </div>
-    </div>
+
+        <div class="sidebar-menu">
+
+            <div class="sidebar-title">MENU UTAMA</div>
+
+            <a href="dashboarduser.html" class="active">
+                <span class="sidebar-icon">📊</span>
+                Dashboard
+            </a>
+
+            <a href="kelolauaser.html">
+                <span class="sidebar-icon">👤</span>
+                Kelola User
+            </a>
+
+            <a href="kelolapelanggan.html">
+                <span class="sidebar-icon">👥</span>
+                Pelanggan
+            </a>
+
+            <a href="kelolakategori.html">
+                <span class="sidebar-icon">📁</span>
+                Kategori
+            </a>
+
+            <a href="kelolaproduk.html">
+                <span class="sidebar-icon">📦</span>
+                Produk
+            </a>
+
+            <a href="kelolapenjualan.html">
+                <span class="sidebar-icon">🛒</span>
+                Penjualan
+            </a>
+
+            <a href="keloladiskon.html">
+                <span class="sidebar-icon">🏷️</span>
+                Diskon
+            </a>
+
+            <div class="sidebar-title">LAPORAN</div>
+
+            <a href="laporan.html">
+                <span class="sidebar-icon">📈</span>
+                Laporan
+            </a>
+
+            <div class="sidebar-title">AKUN</div>
+
+            <a href="../index.html">
+                <span class="sidebar-icon">🌐</span>
+                Website
+            </a>
+
+            <a href="../landing pages/loginuser.html">
+                <span class="sidebar-icon">🚪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <button class="sidebar-toggle" id="sidebarToggle">
+                ☰
+            </button>
+
+            <h2>Dashboard User</h2>
+
+            <div class="dashboard-user">
+                <span>Administrator</span>
+
+                <div class="user-avatar">
+                    A
+                </div>
+            </div>
+
+        </header>
+
+        <div class="dashboard-content">
+
+            <div class="stat-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div>
+                            <h3>Total Produk</h3>
+                            <strong>48</strong>
+                        </div>
+                        <div class="stat-icon">📦</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div>
+                            <h3>Total Pelanggan</h3>
+                            <strong>256</strong>
+                        </div>
+                        <div class="stat-icon">👥</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div>
+                            <h3>Penjualan Bulan Ini</h3>
+                            <strong>125</strong>
+                        </div>
+                        <div class="stat-icon">🛒</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div>
+                            <h3>Pendapatan</h3>
+                            <strong>Rp12,5jt</strong>
+                        </div>
+                        <div class="stat-icon">💰</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-card-header">
+                        <h3>Penjualan Terbaru</h3>
+
+                        <a href="kelolapenjualan.html"
+                           class="btn-small">
+                            Lihat Semua
+                        </a>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Pelanggan</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>#INV001</td>
+                                    <td>Siti Aminah</td>
+                                    <td>Rp175.000</td>
+                                    <td>
+                                        <span class="badge-status status-success">
+                                            Selesai
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>#INV002</td>
+                                    <td>Budi Santoso</td>
+                                    <td>Rp250.000</td>
+                                    <td>
+                                        <span class="badge-status status-warning">
+                                            Diproses
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>#INV003</td>
+                                    <td>Dewi Lestari</td>
+                                    <td>Rp95.000</td>
+                                    <td>
+                                        <span class="badge-status status-info">
+                                            Dikirim
+                                        </span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-card-header">
+                        <h3>Produk Terlaris</h3>
+                    </div>
+
+                    <table class="data-table">
+
+                        <tbody>
+
+                            <tr>
+                                <td>
+                                    <strong>Natural Shampoo</strong>
+                                </td>
+                                <td>85 terjual</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Natural Conditioner</strong>
+                                </td>
+                                <td>72 terjual</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Hair Treatment Mask</strong>
+                                </td>
+                                <td>61 terjual</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../assets/js/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toggle = document.getElementById("sidebarToggle");
+    const sidebar = document.getElementById("userSidebar");
+
+    if (toggle && sidebar) {
+        toggle.addEventListener("click", function () {
+            sidebar.classList.toggle("show");
+        });
+    }
+
+});
+</script>
+
 </body>
 </html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Zona Pelanggan - Savanna Haircare</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="container nav-wrapper">
+
+
+        <!-- LOGO -->
+
+        <a href="../index.html"
+           class="logo">
+
+            <div class="logo-symbol">
+                S
+            </div>
+
+            <div class="logo-text">
+
+                <strong>
+                    SAVANNA
+                </strong>
+
+                <small>
+                    HAIRCARE
+                </small>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- TOGGLE -->
+
+        <button class="nav-toggle">
+            ☰
+        </button>
+
+
+
+        <!-- MENU -->
+
+        <ul class="nav-menu">
+
+            <li>
+                <a href="../index.html">
+                    Beranda
+                </a>
+            </li>
+
+            <li>
+                <a href="kategori.html">
+                    Kategori
+                </a>
+            </li>
+
+            <li>
+                <a href="produk.html">
+                    Produk
+                </a>
+            </li>
+
+            <li>
+                <a href="faq.html">
+                    FAQ
+                </a>
+            </li>
+
+            <li>
+                <a href="kontak.html">
+                    Kontak
+                </a>
+            </li>
+
+            <li>
+                <a href="legalitas.html">
+                    Legalitas
+                </a>
+            </li>
+
+            <li>
+                <a href="pelanggan.html">
+                    Akun Saya
+                </a>
+            </li>
+
+            <li>
+                <a href="#"
+                   onclick="logout(); return false;">
+
+                    Logout
+
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     ZONA PELANGGAN
+===================================================== -->
+
+<main class="auth-page">
+
+
+    <div class="auth-box">
+
+
+        <!-- BADGE -->
+
+        <span class="badge">
+            ZONA PELANGGAN
+        </span>
+
+
+
+        <!-- SAPAAN -->
+
+        <h1 id="namaPelanggan">
+            Selamat Datang
+        </h1>
+
+
+
+        <p class="auth-subtitle"
+           id="emailPelanggan">
+
+            Memuat data pelanggan...
+
+        </p>
+
+
+
+        <!-- =================================================
+             MENU PELANGGAN
+        ================================================= -->
+
+        <div style="
+            margin-top:25px;
+            display:flex;
+            flex-direction:column;
+            gap:12px;
+        ">
+
+
+            <!-- BELANJA -->
+
+            <a href="produk.html"
+               class="btn btn-primary btn-block">
+
+                Lihat Produk
+
+            </a>
+
+
+
+            <!-- PESANAN -->
+
+            <a href="#pesanan"
+               class="btn btn-primary btn-block">
+
+                Pesanan Saya
+
+            </a>
+
+
+
+            <!-- BERANDA -->
+
+            <a href="../index.html"
+               class="btn btn-primary btn-block">
+
+                Kembali ke Beranda
+
+            </a>
+
+
+
+            <!-- LOGOUT -->
+
+            <button
+                type="button"
+                onclick="logout()"
+                class="btn btn-block"
+                style="
+                    cursor:pointer;
+                    border:1px solid #ccc;
+                    background:white;
+                ">
+
+                Logout
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     PESANAN ANDA
+===================================================== -->
+
+<section id="pesanan"
+         class="section section-light"
+         style="padding:40px 20px;">
+
+    <div class="container">
+
+        <h2 style="text-align:center;">
+            Pesanan Anda
+        </h2>
+
+        <p style="
+            text-align:center;
+            margin-bottom:25px;
+        ">
+
+            Lihat riwayat pesanan Anda di bawah ini.
+
+        </p>
+
+
+        <!-- TEMPAT PESANAN -->
+
+        <div id="pesanan-container">
+
+            <div class="card"
+                 style="
+                    padding:20px;
+                    text-align:center;
+                 ">
+
+                <p>
+                    Memuat pesanan...
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="../assets/js/main.js"></script>
+
+
+<script>
+
+/*
+=========================================================
+CEK STATUS LOGIN
+=========================================================
+*/
+
+const pelangganLogin =
+    localStorage.getItem(
+        "pelangganLogin"
+    );
+
+
+/*
+=========================================================
+JIKA BELUM LOGIN
+=========================================================
+*/
+
+if (pelangganLogin !== "true") {
+
+    window.location.href =
+        "loginpelanggan.html";
+
+}
+
+
+
+/*
+=========================================================
+AMBIL DATA PELANGGAN AKTIF
+=========================================================
+*/
+
+let pelangganAktif = null;
+
+
+try {
+
+    pelangganAktif =
+        JSON.parse(
+            localStorage.getItem(
+                "pelangganAktif"
+            )
+        );
+
+} catch (error) {
+
+    pelangganAktif = null;
+
+}
+
+
+
+/*
+=========================================================
+TAMPILKAN DATA PELANGGAN
+=========================================================
+*/
+
+if (pelangganAktif) {
+
+
+    document.getElementById(
+        "namaPelanggan"
+    ).textContent =
+        "Selamat Datang, " +
+        pelangganAktif.nama;
+
+
+    document.getElementById(
+        "emailPelanggan"
+    ).textContent =
+        pelangganAktif.email;
+
+}
+
+
+
+/*
+=========================================================
+TAMPILKAN PESANAN
+=========================================================
+*/
+
+const pesananContainer =
+    document.getElementById(
+        "pesanan-container"
+    );
+
+
+/*
+Ambil data pesanan dari localStorage
+*/
+
+const pesanan =
+    JSON.parse(
+        localStorage.getItem(
+            "pesanan"
+        )
+    ) || [];
+
+
+
+/*
+=========================================================
+JIKA BELUM ADA PESANAN
+=========================================================
+*/
+
+if (pesanan.length === 0) {
+
+    pesananContainer.innerHTML = `
+
+        <div class="card"
+             style="
+                padding:25px;
+                text-align:center;
+                border-radius:10px;
+             ">
+
+            <h3>
+                Belum Ada Pesanan
+            </h3>
+
+            <p>
+                Anda belum memiliki pesanan.
+            </p>
+
+            <br>
+
+            <a href="produk.html"
+               class="btn btn-primary">
+
+                Mulai Belanja
+
+            </a>
+
+        </div>
+
+    `;
+
+}
+
+
+
+/*
+=========================================================
+JIKA ADA PESANAN
+=========================================================
+*/
+
+else {
+
+    pesananContainer.innerHTML = "";
+
+
+    pesanan.forEach(
+        function(item, index) {
+
+
+            const produk =
+                item.produk ||
+                "Produk Savanna Haircare";
+
+
+            const jumlah =
+                item.jumlah ||
+                1;
+
+
+            const total =
+                Number(
+                    item.total || 0
+                );
+
+
+            const status =
+                item.status ||
+                "Diproses";
+
+
+            pesananContainer.innerHTML += `
+
+                <div class="card"
+                     style="
+                        padding:25px;
+                        margin-bottom:20px;
+                        border-radius:10px;
+                     ">
+
+
+                    <h3>
+                        Pesanan #${index + 1}
+                    </h3>
+
+
+                    <hr
+                        style="
+                            margin:15px 0;
+                            border:0;
+                            border-top:1px solid #ddd;
+                        "
+                    >
+
+
+                    <p>
+                        <strong>
+                            Produk:
+                        </strong>
+
+                        ${produk}
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            Jumlah:
+                        </strong>
+
+                        ${jumlah}
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            Total:
+                        </strong>
+
+                        Rp ${total.toLocaleString("id-ID")}
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            Status:
+                        </strong>
+
+                        ${status}
+                    </p>
+
+
+                </div>
+
+            `;
+
+        }
+    );
+
+}
+
+
+
+/*
+=========================================================
+LOGOUT
+=========================================================
+*/
+
+function logout() {
+
+
+    localStorage.removeItem(
+        "pelangganLogin"
+    );
+
+
+    localStorage.removeItem(
+        "pelangganAktif"
+    );
+
+
+    window.location.href =
+        "loginpelanggan.html";
+
+}
+
+</script>
+
+
+</body>
+
+</html>

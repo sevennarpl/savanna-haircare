@@ -1,69 +1,212 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Penjualan - Admin Savanna</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelola Penjualan - Savanna Haircare</title>
+<link rel="stylesheet" href="../zona user/css/style.css">
 </head>
-<body>
-    <div class="sidebar admin">
-        <h2>Admin Panel</h2>
-        <ul>
-            <li><a href="dashboarduser.html">Dashboard</a></li>
-            <li><a href="kelolaproduk.html">Kelola Produk</a></li>
-            <li><a href="kelolakategori.html">Kelola Kategori</a></li>
-            <li><a href="kelolapelanggan.html">Kelola Pelanggan</a></li>
-            <li><a href="kelolapenjualan.html" class="active">Kelola Penjualan</a></li>
-            <li><a href="keloladiskon.html">Kelola Diskon</a></li>
-            <li><a href="kelolauser.html">Kelola User</a></li>
-            <li><a href="laporan.html">Laporan</a></li>
-            <li><a href="../index.html">Logout</a></li>
-        </ul>
-    </div>
 
-    <div class="main-content">
-        <h1>Kelola Penjualan / Pesanan</h1>
+<body class="dashboard-body">
 
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Kode Pesanan</th>
-                    <th>Nama Pelanggan</th>
-                    <th>Tanggal</th>
-                    <th>Total Bayar</th>
-                    <th>Metode Bayar</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody id="penjualanTable">
-                <tr>
-                    <td>#SVN001</td>
-                    <td>Siti Aisyah</td>
-                    <td>08-08-2026</td>
-                    <td>Rp 150.000</td>
-                    <td>Transfer Bank</td>
-                    <td><span class="badge proses">Diproses</span></td>
-                    <td>
-                        <button class="btn-edit">Update</button>
-                        <button class="btn-delete">Batal</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>#SVN002</td>
-                    <td>Budi Santoso</td>
-                    <td>09-08-2026</td>
-                    <td>Rp 85.000</td>
-                    <td>COD</td>
-                    <td><span class="badge selesai">Selesai</span></td>
-                    <td>
-                        <button class="btn-edit">Detail</button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    <script src="../assets/js/main.js"></script>
+<div class="dashboard-layout">
+
+<aside class="sidebar" id="userSidebar">
+
+<div class="sidebar-brand">
+<a href="../index.html" class="logo">
+<span>SAVANNA</span>
+<small>HAIRCARE</small>
+</a>
+</div>
+
+<div class="sidebar-menu">
+
+<div class="sidebar-title">MENU UTAMA</div>
+
+<a href="dashboarduseruser.html"><span class="sidebar-icon">📊</span> Dashboard</a>
+<a href="kelolauaser.html"><span class="sidebar-icon">👤</span> Kelola User</a>
+<a href="kelolapelanggan.html"><span class="sidebar-icon">👥</span> Pelanggan</a>
+<a href="kelolakategori.html"><span class="sidebar-icon">📁</span> Kategori</a>
+<a href="kelolaproduk.html"><span class="sidebar-icon">📦</span> Produk</a>
+<a href="kelolapenjualan.html" class="active"><span class="sidebar-icon">🛒</span> Penjualan</a>
+<a href="keloladiskon.html"><span class="sidebar-icon">🏷️</span> Diskon</a>
+
+<div class="sidebar-title">LAPORAN</div>
+
+<a href="laporan.html"><span class="sidebar-icon">📈</span> Laporan</a>
+
+<div class="sidebar-title">AKUN</div>
+
+<a href="../index.html"><span class="sidebar-icon">🌐</span> Website</a>
+<a href="../landing pages/loginuser.html"><span class="sidebar-icon">🚪</span> Logout</a>
+
+</div>
+</aside>
+
+<main class="dashboard-main">
+
+<header class="dashboard-header">
+
+<button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+<h2>Kelola Penjualan</h2>
+
+<div class="dashboard-user">
+<span>Administrator</span>
+<div class="user-avatar">A</div>
+</div>
+
+</header>
+
+<div class="dashboard-content">
+
+<div class="stat-grid">
+
+<div class="stat-card">
+<h3>Hari Ini</h3>
+<strong>Rp1.250.000</strong>
+</div>
+
+<div class="stat-card">
+<h3>Bulan Ini</h3>
+<strong>Rp12.500.000</strong>
+</div>
+
+<div class="stat-card">
+<h3>Pesanan</h3>
+<strong>125</strong>
+</div>
+
+<div class="stat-card">
+<h3>Menunggu</h3>
+<strong>8</strong>
+</div>
+
+</div>
+
+<div class="action-bar">
+
+<div class="search-box">
+<input type="search"
+id="searchPenjualan"
+placeholder="Cari transaksi...">
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<div class="dashboard-card-header">
+<h3>Data Penjualan</h3>
+</div>
+
+<div class="table-wrapper">
+
+<table class="data-table" id="penjualanTable">
+
+<thead>
+
+<tr>
+<th>No</th>
+<th>ID Transaksi</th>
+<th>Pelanggan</th>
+<th>Tanggal</th>
+<th>Total</th>
+<th>Status</th>
+<th>Aksi</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>1</td>
+<td><strong>#INV001</strong></td>
+<td>Siti Aminah</td>
+<td>16-08-2026</td>
+<td>Rp175.000</td>
+<td>
+<span class="badge-status status-success">Selesai</span>
+</td>
+<td>
+<button class="btn-view">Detail</button>
+</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td><strong>#INV002</strong></td>
+<td>Budi Santoso</td>
+<td>16-08-2026</td>
+<td>Rp250.000</td>
+<td>
+<span class="badge-status status-warning">Diproses</span>
+</td>
+<td>
+<button class="btn-view">Detail</button>
+</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td><strong>#INV003</strong></td>
+<td>Dewi Lestari</td>
+<td>15-08-2026</td>
+<td>Rp95.000</td>
+<td>
+<span class="badge-status status-info">Dikirim</span>
+</td>
+<td>
+<button class="btn-view">Detail</button>
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<script src="../assets/js/app.js"></script>
+
+<script>
+
+document.getElementById("sidebarToggle")
+.addEventListener("click", function () {
+
+document.getElementById("userSidebar")
+.classList.toggle("show");
+
+});
+
+document.getElementById("searchPenjualan")
+.addEventListener("keyup", function () {
+
+const keyword = this.value.toLowerCase();
+
+document.querySelectorAll("#penjualanTable tbody tr")
+.forEach(row => {
+
+row.style.display =
+row.innerText.toLowerCase().includes(keyword)
+? ""
+: "none";
+
+});
+
+});
+
+</script>
+
 </body>
 </html>

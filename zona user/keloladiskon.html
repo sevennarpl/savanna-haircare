@@ -1,132 +1,203 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Diskon - Admin Savanna</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelola Diskon - Savanna Haircare</title>
+<link rel="stylesheet" href="../zona user/css/style.css">
 </head>
-<body>
-    <div class="sidebar admin">
-        <h2>Admin Panel</h2>
-        <ul>
-            <li><a href="dashboarduser.html">Dashboard</a></li>
-            <li><a href="kelolaproduk.html">Kelola Produk</a></li>
-            <li><a href="kelolakategori.html">Kelola Kategori</a></li>
-            <li><a href="kelolapelanggan.html">Kelola Pelanggan</a></li>
-            <li><a href="kelolapenjualan.html">Kelola Penjualan</a></li>
-            <li><a href="keloladiskon.html" class="active">Kelola Diskon</a></li>
-            <li><a href="kelolauser.html">Kelola User</a></li>
-            <li><a href="laporan.html">Laporan</a></li>
-            <li><a href="../index.html">Logout</a></li>
-        </ul>
-    </div>
 
-    <div class="main-content">
-        <h1>Kelola Diskon / Voucher</h1>
-        <button class="btn-primary" onclick="openModal()">+ Tambah Diskon</button>
+<body class="dashboard-body">
 
-        <!-- Tabel Diskon -->
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Kode Diskon</th>
-                    <th>Jenis</th>
-                    <th>Nilai</th>
-                    <th>Min. Belanja</th>
-                    <th>Berlaku Sampai</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody id="diskonTable">
-                <tr>
-                    <td>1</td>
-                    <td>SAVANNA10</td>
-                    <td>Persentase</td>
-                    <td>10%</td>
-                    <td>Rp 100.000</td>
-                    <td>31-12-2026</td>
-                    <td><span class="badge aktif">Aktif</span></td>
-                    <td>
-                        <button class="btn-edit" onclick="editDiskon(this)">Edit</button>
-                        <button class="btn-delete">Hapus</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>GRATISONGKIR</td>
-                    <td>Gratis Ongkir</td>
-                    <td>Rp 0</td>
-                    <td>Rp 200.000</td>
-                    <td>30-11-2026</td>
-                    <td><span class="badge nonaktif">Nonaktif</span></td>
-                    <td>
-                        <button class="btn-edit" onclick="editDiskon(this)">Edit</button>
-                        <button class="btn-delete">Hapus</button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+<div class="dashboard-layout">
 
-    <!-- Modal Form Tambah/Edit Diskon -->
-    <div id="diskonModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
-            <h2 id="modalTitle">Tambah Diskon</h2>
-            <form id="diskonForm">
-                <div class="form-group">
-                    <label>Kode Diskon</label>
-                    <input type="text" id="kodeDiskon" placeholder="Contoh: HEMAT20" required>
-                </div>
-                <div class="form-group">
-                    <label>Jenis Diskon</label>
-                    <select id="jenisDiskon" required>
-                        <option value="Persentase">Persentase %</option>
-                        <option value="Nominal">Potongan Rp</option>
-                        <option value="Gratis Ongkir">Gratis Ongkir</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Nilai</label>
-                    <input type="number" id="nilaiDiskon" placeholder="10 atau 50000" required>
-                </div>
-                <div class="form-group">
-                    <label>Minimum Belanja</label>
-                    <input type="number" id="minBelanja" placeholder="100000">
-                </div>
-                <div class="form-group">
-                    <label>Berlaku Sampai</label>
-                    <input type="date" id="tglBerlaku" required>
-                </div>
-                <button type="submit" class="btn-primary">Simpan</button>
-            </form>
-        </div>
-    </div>
+<aside class="sidebar" id="userSidebar">
 
-    <script src="../assets/js/main.js"></script>
-    <script>
-        // Modal buka tutup
-        function openModal() {
-            document.getElementById('diskonModal').style.display = 'block';
-            document.getElementById('modalTitle').innerText = 'Tambah Diskon';
-            document.getElementById('diskonForm').reset();
-        }
-        function closeModal() {
-            document.getElementById('diskonModal').style.display = 'none';
-        }
-        function editDiskon(btn) {
-            openModal();
-            document.getElementById('modalTitle').innerText = 'Edit Diskon';
-            // nanti bisa diisi data dari baris tabel
-        }
-        window.onclick = function(event) {
-            if (event.target == document.getElementById('diskonModal')) {
-                closeModal();
-            }
-        }
-    </script>
+<div class="sidebar-brand">
+<a href="../index.html" class="logo">
+<span>SAVANNA</span>
+<small>HAIRCARE</small>
+</a>
+</div>
+
+<div class="sidebar-menu">
+
+<div class="sidebar-title">MENU UTAMA</div>
+
+<a href="dashboarduser.html"><span class="sidebar-icon">📊</span> Dashboard</a>
+<a href="kelolauaser.html"><span class="sidebar-icon">👤</span> Kelola User</a>
+<a href="kelolapelanggan.html"><span class="sidebar-icon">👥</span> Pelanggan</a>
+<a href="kelolakategori.html"><span class="sidebar-icon">📁</span> Kategori</a>
+<a href="kelolaproduk.html"><span class="sidebar-icon">📦</span> Produk</a>
+<a href="kelolapenjualan.html"><span class="sidebar-icon">🛒</span> Penjualan</a>
+<a href="keloladiskon.html" class="active"><span class="sidebar-icon">🏷️</span> Diskon</a>
+
+<div class="sidebar-title">LAPORAN</div>
+
+<a href="laporan.html"><span class="sidebar-icon">📈</span> Laporan</a>
+
+<div class="sidebar-title">AKUN</div>
+
+<a href="../index.html"><span class="sidebar-icon">🌐</span> Website</a>
+<a href="../landing pages/loginuser.html"><span class="sidebar-icon">🚪</span> Logout</a>
+
+</div>
+</aside>
+
+<main class="dashboard-main">
+
+<header class="dashboard-header">
+
+<button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+<h2>Kelola Diskon</h2>
+
+<div class="dashboard-user">
+<span>Administrator</span>
+<div class="user-avatar">A</div>
+</div>
+
+</header>
+
+<div class="dashboard-content">
+
+<div class="action-bar">
+
+<div class="search-box">
+<input type="search"
+id="searchDiskon"
+placeholder="Cari kode diskon...">
+</div>
+
+<button
+class="btn btn-primary"
+onclick="alert('Form tambah diskon')">
++ Tambah Diskon
+</button>
+
+</div>
+
+<div class="dashboard-card">
+
+<div class="dashboard-card-header">
+<h3>Data Diskon</h3>
+</div>
+
+<div class="table-wrapper">
+
+<table class="data-table" id="diskonTable">
+
+<thead>
+
+<tr>
+<th>No</th>
+<th>Kode</th>
+<th>Nama Diskon</th>
+<th>Potongan</th>
+<th>Masa Berlaku</th>
+<th>Status</th>
+<th>Aksi</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>1</td>
+<td><strong>SAVANNA10</strong></td>
+<td>Diskon Member</td>
+<td>10%</td>
+<td>01-08-2026 - 31-08-2026</td>
+<td>
+<span class="badge-status status-success">
+Aktif
+</span>
+</td>
+<td>
+<button class="btn-edit">Edit</button>
+<button class="btn-delete">Hapus</button>
+</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td><strong>HAIR20</strong></td>
+<td>Promo Rambut</td>
+<td>20%</td>
+<td>01-08-2026 - 20-08-2026</td>
+<td>
+<span class="badge-status status-success">
+Aktif
+</span>
+</td>
+<td>
+<button class="btn-edit">Edit</button>
+<button class="btn-delete">Hapus</button>
+</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td><strong>NEWUSER</strong></td>
+<td>Member Baru</td>
+<td>15%</td>
+<td>01-07-2026 - 31-07-2026</td>
+<td>
+<span class="badge-status status-danger">
+Expired
+</span>
+</td>
+<td>
+<button class="btn-edit">Edit</button>
+<button class="btn-delete">Hapus</button>
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<script src="../assets/js/app.js"></script>
+
+<script>
+
+document.getElementById("sidebarToggle")
+.addEventListener("click", function () {
+
+document.getElementById("userSidebar")
+.classList.toggle("show");
+
+});
+
+document.getElementById("searchDiskon")
+.addEventListener("keyup", function () {
+
+const keyword = this.value.toLowerCase();
+
+document.querySelectorAll("#diskonTable tbody tr")
+.forEach(row => {
+
+row.style.display =
+row.innerText.toLowerCase().includes(keyword)
+? ""
+: "none";
+
+});
+
+});
+
+</script>
+
 </body>
 </html>

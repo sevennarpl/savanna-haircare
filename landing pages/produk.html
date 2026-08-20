@@ -1,125 +1,41 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>Produk - Savanna Haircare</title>
 
-    <title>Produk - Savana Haircare</title>
-
-    <link
-        rel="stylesheet"
-        href="../assets/css/style.css"
-    >
-
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-
 
 <body>
 
-
 <header class="navbar">
+    <div class="container nav-wrapper">
 
-    <div class="container nav-container">
-
-        <a
-            href="../index.html"
-            class="logo"
-        >
-
-            <div class="logo-symbol">
-                ✿
-            </div>
-
+        <a href="../index.html" class="logo">
+            <div class="logo-symbol">S</div>
             <div class="logo-text">
-                <strong>SAVANA</strong>
-                <span>HAIRCARE</span>
+                <strong>SAVANNA</strong>
+                <small>HAIRCARE</small>
             </div>
-
         </a>
 
+        <button class="nav-toggle">☰</button>
 
-        <button
-            class="nav-toggle"
-            aria-label="Buka menu"
-            aria-expanded="false"
-        >
-            ☰
-        </button>
-
-
-        <nav class="nav-menu">
-
-            <a
-                href="../index.html"
-                class="nav-link"
-            >
-                Beranda
-            </a>
-
-            <a
-                href="kategori.html"
-                class="nav-link"
-            >
-                Kategori
-            </a>
-
-            <a
-                href="produk.html"
-                class="nav-link active"
-            >
-                Produk
-            </a>
-
-            <a
-                href="faq.html"
-                class="nav-link"
-            >
-                FAQ
-            </a>
-
-            <a
-                href="kontak.html"
-                class="nav-link"
-            >
-                Kontak
-            </a>
-
-            <a
-                href="legalitas.html"
-                class="nav-link"
-            >
-                Legalitas
-            </a>
-
-        </nav>
-
-
-        <div class="nav-actions">
-
-            <a
-                href="loginpelanggan.html"
-                class="btn btn-outline"
-            >
-                Pelanggan
-            </a>
-
-            <a
-                href="loginuser.html"
-                class="btn btn-primary"
-            >
-                Login User
-            </a>
-
-        </div>
+        <ul class="nav-menu">
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="kategori.html">Kategori</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+            <li><a href="legalitas.html">Legalitas</a></li>
+            <li><a href="loginpelanggan.html">Login Pelanggan</a></li>
+            <li><a href="loginuser.html">Login User</a></li>
+        </ul>
 
     </div>
-
 </header>
 
 
@@ -127,17 +43,10 @@
 
     <div class="container">
 
-        <span class="section-label">
-            KOLEKSI SAVANA
-        </span>
+        <h1>Produk Savanna</h1>
 
-        <h1>
-            Produk Haircare
-        </h1>
-
-        <p>
-            Pilih produk yang sesuai dengan kebutuhan
-            rambutmu.
+        <p class="breadcrumb">
+            Beranda / Produk
         </p>
 
     </div>
@@ -149,265 +58,201 @@
 
     <div class="container">
 
+        <div class="filter-buttons">
 
-        <div class="filter-wrapper">
-
-            <button
-                class="filter-btn active"
-                data-filter="all"
-            >
+            <button class="filter-btn active" data-filter="all">
                 Semua
             </button>
 
-            <button
-                class="filter-btn"
-                data-filter="shampoo"
-            >
+            <button class="filter-btn" data-filter="shampoo">
                 Shampoo
             </button>
 
-            <button
-                class="filter-btn"
-                data-filter="conditioner"
-            >
-                Conditioner
+            <button class="filter-btn" data-filter="serum">
+                Serum
             </button>
 
-            <button
-                class="filter-btn"
-                data-filter="serum"
-            >
-                Hair Serum
-            </button>
-
-            <button
-                class="filter-btn"
-                data-filter="mask"
-            >
-                Hair Mask
+            <button class="filter-btn" data-filter="treatment">
+                Treatment
             </button>
 
         </div>
 
 
-        <div class="product-grid">
+        <div class="card-grid">
 
-
-            <!-- PRODUCT 1 -->
-
-            <article
-                class="product-card product-item"
-                data-category="shampoo"
-            >
+            <article class="card product-item"
+                     data-category="shampoo">
 
                 <div class="product-image">
-
-                    <img
-                        src="../assets/img/produk-1.jpg"
-                        alt="Savana Daily Shampoo"
-                    >
-
-                    <span class="product-badge">
-                        Best Seller
-                    </span>
-
+                    <div class="product-bottle"></div>
                 </div>
 
+                <div class="card-body product-info">
 
-                <div class="product-body">
-
-                    <span class="product-category">
-                        SHAMPOO
-                    </span>
-
-                    <h3>
-                        Savana Daily Shampoo
-                    </h3>
+                    <h3>Savanna Hair Shampoo</h3>
 
                     <p>
-                        Shampoo untuk perawatan rambut
-                        sehari-hari.
+                        Shampoo untuk perawatan rambut sehari-hari.
                     </p>
 
-
-                    <div class="product-bottom">
-
-                        <strong class="price">
-                            Rp85.000
-                        </strong>
-
-                        <a
-                            href="detailproduk.html?id=1"
-                            class="btn btn-primary"
-                        >
-                            Selengkapnya
-                        </a>
-
+                    <div class="product-price">
+                        Rp75.000
                     </div>
+
+                    <a href="detailproduk.html"
+                       class="btn btn-primary">
+                        Selengkapnya
+                    </a>
 
                 </div>
 
             </article>
 
 
-            <!-- PRODUCT 2 -->
-
-            <article
-                class="product-card product-item"
-                data-category="conditioner"
-            >
+            <article class="card product-item"
+                     data-category="shampoo">
 
                 <div class="product-image">
-
-                    <img
-                        src="../assets/img/produk-2.jpg"
-                        alt="Savana Soft Conditioner"
-                    >
-
+                    <div class="product-bottle"></div>
                 </div>
 
+                <div class="card-body product-info">
 
-                <div class="product-body">
-
-                    <span class="product-category">
-                        CONDITIONER
-                    </span>
-
-                    <h3>
-                        Savana Soft Conditioner
-                    </h3>
+                    <h3>Anti Dandruff Shampoo</h3>
 
                     <p>
-                        Membantu menjaga rambut tetap
-                        lembut dan mudah diatur.
+                        Shampoo untuk membantu merawat kulit kepala.
                     </p>
 
-
-                    <div class="product-bottom">
-
-                        <strong class="price">
-                            Rp90.000
-                        </strong>
-
-                        <a
-                            href="detailproduk.html?id=2"
-                            class="btn btn-primary"
-                        >
-                            Selengkapnya
-                        </a>
-
+                    <div class="product-price">
+                        Rp80.000
                     </div>
+
+                    <a href="detailproduk.html"
+                       class="btn btn-primary">
+                        Selengkapnya
+                    </a>
 
                 </div>
 
             </article>
 
 
-            <!-- PRODUCT 3 -->
-
-            <article
-                class="product-card product-item"
-                data-category="serum"
-            >
+            <article class="card product-item"
+                     data-category="serum">
 
                 <div class="product-image">
-
-                    <img
-                        src="../assets/img/produk-3.jpg"
-                        alt="Savana Hair Serum"
-                    >
-
+                    <div class="product-bottle"></div>
                 </div>
 
+                <div class="card-body product-info">
 
-                <div class="product-body">
-
-                    <span class="product-category">
-                        HAIR SERUM
-                    </span>
-
-                    <h3>
-                        Savana Hair Serum
-                    </h3>
+                    <h3>Natural Hair Serum</h3>
 
                     <p>
-                        Membantu memberikan tampilan
-                        rambut lebih berkilau.
+                        Serum untuk rambut tampak lembut dan berkilau.
                     </p>
 
-
-                    <div class="product-bottom">
-
-                        <strong class="price">
-                            Rp75.000
-                        </strong>
-
-                        <a
-                            href="detailproduk.html?id=3"
-                            class="btn btn-primary"
-                        >
-                            Selengkapnya
-                        </a>
-
+                    <div class="product-price">
+                        Rp95.000
                     </div>
+
+                    <a href="detailproduk.html"
+                       class="btn btn-primary">
+                        Selengkapnya
+                    </a>
 
                 </div>
 
             </article>
 
 
-            <!-- PRODUCT 4 -->
-
-            <article
-                class="product-card product-item"
-                data-category="mask"
-            >
+            <article class="card product-item"
+                     data-category="serum">
 
                 <div class="product-image">
-
-                    <img
-                        src="../assets/img/produk-4.jpg"
-                        alt="Savana Hair Mask"
-                    >
-
+                    <div class="product-bottle"></div>
                 </div>
 
+                <div class="card-body product-info">
 
-                <div class="product-body">
-
-                    <span class="product-category">
-                        HAIR MASK
-                    </span>
-
-                    <h3>
-                        Savana Hair Mask
-                    </h3>
+                    <h3>Hair Growth Serum</h3>
 
                     <p>
-                        Perawatan intensif untuk menjaga
-                        kelembutan rambut.
+                        Serum untuk membantu menjaga kesehatan rambut.
                     </p>
 
-
-                    <div class="product-bottom">
-
-                        <strong class="price">
-                            Rp95.000
-                        </strong>
-
-                        <a
-                            href="detailproduk.html?id=4"
-                            class="btn btn-primary"
-                        >
-                            Selengkapnya
-                        </a>
-
+                    <div class="product-price">
+                        Rp110.000
                     </div>
+
+                    <a href="detailproduk.html"
+                       class="btn btn-primary">
+                        Selengkapnya
+                    </a>
 
                 </div>
 
             </article>
 
+
+            <article class="card product-item"
+                     data-category="treatment">
+
+                <div class="product-image">
+                    <div class="product-bottle"></div>
+                </div>
+
+                <div class="card-body product-info">
+
+                    <h3>Hair Treatment Mask</h3>
+
+                    <p>
+                        Masker rambut untuk perawatan intensif.
+                    </p>
+
+                    <div class="product-price">
+                        Rp85.000
+                    </div>
+
+                    <a href="detailproduk.html"
+                       class="btn btn-primary">
+                        Selengkapnya
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="card product-item"
+                     data-category="treatment">
+
+                <div class="product-image">
+                    <div class="product-bottle"></div>
+                </div>
+
+                <div class="card-body product-info">
+
+                    <h3>Deep Repair Treatment</h3>
+
+                    <p>
+                        Treatment untuk membantu menjaga rambut tetap sehat.
+                    </p>
+
+                    <div class="product-price">
+                        Rp120.000
+                    </div>
+
+                    <a href="detailproduk.html"
+                       class="btn btn-primary">
+                        Selengkapnya
+                    </a>
+
+                </div>
+
+            </article>
 
         </div>
 
@@ -421,15 +266,7 @@
     <div class="container">
 
         <div class="footer-bottom">
-
-            <span>
-                © 2026 Savana Haircare.
-            </span>
-
-            <span>
-                Haircare for Everyday Confidence
-            </span>
-
+            &copy; 2026 Savanna Haircare.
         </div>
 
     </div>
@@ -440,5 +277,4 @@
 <script src="../assets/js/main.js"></script>
 
 </body>
-
 </html>

@@ -4,153 +4,149 @@
 <head>
 
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>Daftar Pelanggan - Savanna Haircare</title>
 
-    <title>Daftar Pelanggan - Savana Haircare</title>
-
-    <link
-        rel="stylesheet"
-        href="../assets/css/style.css"
-    >
+    <link rel="stylesheet" href="../assets/css/style.css">
 
 </head>
 
-
-<body class="auth-page">
-
-
-<div class="auth-wrapper">
+<body>
 
 
-    <div class="auth-logo">
+<header class="navbar">
 
-        <a
-            href="../index.html"
-            class="logo"
-        >
+    <div class="container nav-wrapper">
 
-            <div class="logo-symbol">
-                ✿
-            </div>
+        <a href="../index.html" class="logo">
+
+            <div class="logo-symbol">S</div>
 
             <div class="logo-text">
-
-                <strong>
-                    SAVANA
-                </strong>
-
-                <span>
-                    HAIRCARE
-                </span>
-
+                <strong>SAVANNA</strong>
+                <small>HAIRCARE</small>
             </div>
 
         </a>
 
+
+        <button class="nav-toggle">☰</button>
+
+
+        <ul class="nav-menu">
+
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="kategori.html">Kategori</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+            <li><a href="legalitas.html">Legalitas</a></li>
+            <li><a href="loginpelanggan.html">Login Pelanggan</a></li>
+            <li><a href="loginuser.html">Login User</a></li>
+
+        </ul>
+
     </div>
 
-
-    <div class="auth-card">
-
-
-        <div class="auth-header">
-
-            <div class="auth-icon">
-                +
-            </div>
-
-            <h1>
-                Buat Akun
-            </h1>
-
-            <p>
-                Daftar sebagai pelanggan Savana Haircare.
-            </p>
-
-        </div>
+</header>
 
 
-        <form id="registerForm">
 
+<main class="auth-page">
+
+    <div class="auth-box">
+
+        <span class="badge">
+            PELANGGAN
+        </span>
+
+
+        <h1>Buat Akun</h1>
+
+
+        <p class="auth-subtitle">
+            Daftar untuk membuat akun pelanggan Savanna Haircare.
+        </p>
+
+
+        <div id="registerMessage"></div>
+
+
+        <form id="registerPelangganForm">
+
+
+            <!-- NAMA -->
 
             <div class="form-group">
 
-                <label class="form-label">
+                <label for="nama">
                     Nama Lengkap
                 </label>
 
                 <input
                     type="text"
+                    id="nama"
                     class="form-control"
-                    placeholder="Nama lengkap"
+                    placeholder="Masukkan nama lengkap"
                     required
                 >
 
             </div>
 
 
+
+            <!-- EMAIL -->
+
             <div class="form-group">
 
-                <label class="form-label">
+                <label for="email">
                     Email
                 </label>
 
                 <input
                     type="email"
+                    id="email"
                     class="form-control"
-                    placeholder="nama@email.com"
+                    placeholder="Masukkan email"
                     required
                 >
 
             </div>
 
 
-            <div class="form-group">
 
-                <label class="form-label">
-                    Nomor Telepon
-                </label>
-
-                <input
-                    type="tel"
-                    class="form-control"
-                    placeholder="08xxxxxxxxxx"
-                    required
-                >
-
-            </div>
-
+            <!-- PASSWORD -->
 
             <div class="form-group">
 
-                <label class="form-label">
+                <label for="password">
                     Password
                 </label>
 
                 <input
                     type="password"
-                    id="registerPassword"
+                    id="password"
                     class="form-control"
-                    placeholder="Minimal 8 karakter"
+                    placeholder="Masukkan password"
                     required
                 >
 
             </div>
 
 
+
+            <!-- KONFIRMASI PASSWORD -->
+
             <div class="form-group">
 
-                <label class="form-label">
+                <label for="konfirmasiPassword">
                     Konfirmasi Password
                 </label>
 
                 <input
                     type="password"
-                    id="confirmPassword"
+                    id="konfirmasiPassword"
                     class="form-control"
                     placeholder="Ulangi password"
                     required
@@ -159,59 +155,214 @@
             </div>
 
 
-            <div class="form-group">
-
-                <label class="checkbox">
-
-                    <input
-                        type="checkbox"
-                        required
-                    >
-
-                    Saya menyetujui syarat dan ketentuan.
-
-                </label>
-
-            </div>
-
 
             <button
                 type="submit"
-                class="btn btn-primary"
-                style="width:100%;"
-            >
-                Daftar Sekarang →
+                class="btn btn-primary btn-block">
+
+                Daftar
+
             </button>
 
 
         </form>
 
 
-        <div class="auth-footer" style="margin-top:20px;">
 
-            Sudah memiliki akun?
+        <div class="auth-links">
 
             <a href="loginpelanggan.html">
-                Login
+                Sudah punya akun? Login
+            </a>
+
+            <a href="../index.html">
+                ← Kembali ke Beranda
             </a>
 
         </div>
 
 
-        <a
-            href="../index.html"
-            class="auth-back"
-        >
-            ← Kembali ke Beranda
-        </a>
-
-
     </div>
 
-</div>
+</main>
+
 
 
 <script src="../assets/js/main.js"></script>
+
+
+<script>
+
+document
+    .getElementById("registerPelangganForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+
+        const nama =
+            document
+                .getElementById("nama")
+                .value
+                .trim();
+
+
+        const email =
+            document
+                .getElementById("email")
+                .value
+                .trim();
+
+
+        const password =
+            document
+                .getElementById("password")
+                .value
+                .trim();
+
+
+        const konfirmasiPassword =
+            document
+                .getElementById("konfirmasiPassword")
+                .value
+                .trim();
+
+
+        const message =
+            document.getElementById("registerMessage");
+
+
+
+        /*
+        =====================================================
+        CEK PASSWORD
+        =====================================================
+        */
+
+        if (password !== konfirmasiPassword) {
+
+            message.innerHTML = `
+
+                <div style="
+                    color:#721c24;
+                    background:#f8d7da;
+                    padding:12px;
+                    border-radius:8px;
+                    margin-bottom:15px;
+                ">
+
+                    Password dan konfirmasi password tidak sama.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+
+        /*
+        =====================================================
+        CEK AKUN YANG SUDAH ADA
+        =====================================================
+        */
+
+        const pelangganLama =
+            JSON.parse(
+                localStorage.getItem("pelanggan")
+            );
+
+
+        if (
+            pelangganLama &&
+            pelangganLama.email === email
+        ) {
+
+            message.innerHTML = `
+
+                <div style="
+                    color:#856404;
+                    background:#fff3cd;
+                    padding:12px;
+                    border-radius:8px;
+                    margin-bottom:15px;
+                ">
+
+                    <strong>Email sudah terdaftar.</strong>
+
+                    <br>
+
+                    Silakan login menggunakan akun tersebut.
+
+                    <br><br>
+
+                    <a href="loginpelanggan.html">
+                        Login Pelanggan
+                    </a>
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+
+        /*
+        =====================================================
+        SIMPAN AKUN PELANGGAN
+        =====================================================
+        */
+
+        const pelanggan = {
+
+            nama: nama,
+
+            email: email,
+
+            password: password
+
+        };
+
+
+        localStorage.setItem(
+            "pelanggan",
+            JSON.stringify(pelanggan)
+        );
+
+
+
+        /*
+        =====================================================
+        SIMPAN STATUS AKUN BARU
+        =====================================================
+        */
+
+        localStorage.setItem(
+            "akunTerdaftar",
+            "true"
+        );
+
+
+
+        /*
+        =====================================================
+        REDIRECT KE LOGIN
+        =====================================================
+        */
+
+        window.location.href =
+            "loginpelanggan.html";
+
+
+    });
+
+</script>
+
 
 </body>
 

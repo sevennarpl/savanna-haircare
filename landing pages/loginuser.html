@@ -4,89 +4,130 @@
 <head>
 
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>Login User - Savanna Haircare</title>
 
-    <title>Login User - Savana Haircare</title>
-
-    <link
-        rel="stylesheet"
-        href="../assets/css/style.css"
-    >
+    <link rel="stylesheet" href="../assets/css/style.css">
 
 </head>
 
 
-<body class="auth-page">
+<body>
 
 
-<div class="auth-wrapper">
+<header class="navbar">
 
+    <div class="container nav-wrapper">
 
-    <div class="auth-logo">
+        <a href="../index.html" class="logo">
 
-        <a
-            href="../index.html"
-            class="logo"
-        >
-
-            <div class="logo-symbol">
-                ✿
-            </div>
+            <div class="logo-symbol">S</div>
 
             <div class="logo-text">
-
-                <strong>
-                    SAVANA
-                </strong>
-
-                <span>
-                    HAIRCARE
-                </span>
-
+                <strong>SAVANNA</strong>
+                <small>HAIRCARE</small>
             </div>
 
         </a>
 
+
+        <button class="nav-toggle">☰</button>
+
+
+        <ul class="nav-menu">
+
+            <li>
+                <a href="../index.html">
+                    Beranda
+                </a>
+            </li>
+
+            <li>
+                <a href="kategori.html">
+                    Kategori
+                </a>
+            </li>
+
+            <li>
+                <a href="produk.html">
+                    Produk
+                </a>
+            </li>
+
+            <li>
+                <a href="faq.html">
+                    FAQ
+                </a>
+            </li>
+
+            <li>
+                <a href="kontak.html">
+                    Kontak
+                </a>
+            </li>
+
+            <li>
+                <a href="legalitas.html">
+                    Legalitas
+                </a>
+            </li>
+
+            <li>
+                <a href="loginpelanggan.html">
+                    Login Pelanggan
+                </a>
+            </li>
+
+            <li>
+                <a href="loginuser.html">
+                    Login User
+                </a>
+            </li>
+
+        </ul>
+
     </div>
 
-
-    <div class="auth-card">
-
-
-        <div class="auth-header">
-
-            <div class="auth-icon">
-                #
-            </div>
-
-            <h1>
-                Login User
-            </h1>
-
-            <p>
-                Masuk ke halaman pengelolaan sistem.
-            </p>
-
-        </div>
+</header>
 
 
-        <form id="userLoginForm">
+<main class="auth-page">
+
+    <div class="auth-box">
+
+        <span class="badge">
+            USER
+        </span>
+
+
+        <h1>
+            Login User
+        </h1>
+
+
+        <p class="auth-subtitle">
+            Silakan login untuk masuk ke Zona User
+            Savanna Haircare.
+        </p>
+
+
+        <!-- FORM LOGIN -->
+
+        <form id="loginUserForm">
 
 
             <div class="form-group">
 
-                <label class="form-label">
+                <label for="username">
                     Username
                 </label>
 
                 <input
                     type="text"
+                    id="username"
                     class="form-control"
-                    placeholder="Username"
+                    placeholder="Masukkan username"
                     required
                 >
 
@@ -95,68 +136,221 @@
 
             <div class="form-group">
 
-                <label class="form-label">
+                <label for="password">
                     Password
                 </label>
 
-                <div class="password-field">
+                <input
+                    type="password"
+                    id="password"
+                    class="form-control"
+                    placeholder="Masukkan password"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
 
                     <input
-                        type="password"
-                        id="userPassword"
-                        class="form-control"
-                        placeholder="Password"
-                        required
+                        type="checkbox"
+                        id="showPassword"
                     >
 
-                    <button
-                        type="button"
-                        class="password-toggle"
-                        data-target="userPassword"
-                    >
-                        ◌
-                    </button>
+                    Tampilkan Password
 
-                </div>
+                </label>
 
             </div>
 
 
             <button
                 type="submit"
-                class="btn btn-primary"
-                style="width:100%;"
-            >
-                Login User →
+                class="btn btn-primary btn-block">
+
+                Login User
+
             </button>
+
+
+            <!-- PESAN ERROR / BERHASIL -->
+
+            <p
+                id="loginMessage"
+                style="
+                    text-align:center;
+                    margin-top:15px;
+                    font-weight:bold;
+                ">
+            </p>
 
 
         </form>
 
 
-        <div class="alert">
+        <div class="auth-links">
 
-            ℹ Halaman ini nantinya digunakan oleh
-            admin/pengelola sistem untuk mengakses
-            zona user.
+            <a href="../index.html">
+                ← Kembali ke Beranda
+            </a>
 
         </div>
 
 
-        <a
-            href="../index.html"
-            class="auth-back"
-        >
-            ← Kembali ke Beranda
-        </a>
-
-
     </div>
 
-</div>
+</main>
 
 
-<script src="../assets/js/main.js"></script>
+
+<script>
+
+
+    // =====================================
+    // AKUN USER
+    // =====================================
+
+    const USERNAME = "user";
+    const PASSWORD = "user123";
+
+
+
+    // =====================================
+    // FORM LOGIN
+    // =====================================
+
+    const loginForm =
+        document.getElementById("loginUserForm");
+
+
+    loginForm.addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            const username =
+                document
+                    .getElementById("username")
+                    .value
+                    .trim();
+
+
+            const password =
+                document
+                    .getElementById("password")
+                    .value;
+
+
+            const message =
+                document.getElementById(
+                    "loginMessage"
+                );
+
+
+
+            // =================================
+            // CEK USERNAME & PASSWORD
+            // =================================
+
+            if (
+                username === USERNAME &&
+                password === PASSWORD
+            ) {
+
+
+                // Simpan status login
+
+                localStorage.setItem(
+                    "userLogin",
+                    "true"
+                );
+
+
+                localStorage.setItem(
+                    "username",
+                    username
+                );
+
+
+
+                message.textContent =
+                    "Login berhasil! Mengarahkan ke Zona User...";
+
+
+                message.style.color =
+                    "green";
+
+
+
+                // =================================
+                // MASUK KE ZONA USER
+                // =================================
+
+                setTimeout(function() {
+
+                    window.location.href =
+                        "../zona user/dashboarduser.html";
+
+                }, 800);
+
+
+
+            } else {
+
+
+                message.textContent =
+                    "Username atau password salah!";
+
+
+                message.style.color =
+                    "red";
+
+            }
+
+        }
+    );
+
+
+
+    // =====================================
+    // TAMPILKAN / SEMBUNYIKAN PASSWORD
+    // =====================================
+
+    document
+        .getElementById("showPassword")
+        .addEventListener(
+            "change",
+            function() {
+
+
+                const password =
+                    document.getElementById(
+                        "password"
+                    );
+
+
+
+                if (this.checked) {
+
+                    password.type = "text";
+
+                } else {
+
+                    password.type = "password";
+
+                }
+
+            }
+        );
+
+
+</script>
+
 
 </body>
 

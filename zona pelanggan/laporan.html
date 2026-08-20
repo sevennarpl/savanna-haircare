@@ -1,24 +1,306 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Laporan Pelanggan</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Pembelian - Savanna Haircare</title>
+<link rel="stylesheet" href="../zona user/css/style.css">
 </head>
-<body>
-    <div class="sidebar">
-        <h2>Savanna</h2>
-        <ul>
-            <li><a href="dashboardpelanggan.html">Dashboard</a></li>
-            <li><a href="riwayatpembelian.html">Riwayat Pembelian</a></li>
-            <li><a href="laporan.html" class="active">Laporan</a></li>
-            <li><a href="../index.html">Logout</a></li>
-        </ul>
-    </div>
-    <div class="main-content">
-        <h1>Laporan Pengeluaran</h1>
-        <p>Lihat total pengeluaran kamu bulan ini</p>
-        <div class="card"><h3>Total Bulan Ini</h3><p>Rp 0</p></div>
-    </div>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+<aside class="sidebar" id="customerSidebar">
+
+<div class="sidebar-brand">
+<a href="../index.html" class="logo">
+<span>SAVANNA</span>
+<small>HAIRCARE</small>
+</a>
+</div>
+
+<div class="sidebar-menu">
+
+<div class="sidebar-title">AKUN SAYA</div>
+
+<a href="dashboardpelanggan.html">
+<span class="sidebar-icon">🏠</span>
+Dashboard
+</a>
+
+<a href="riwayatpembelian.html">
+<span class="sidebar-icon">🛒</span>
+Riwayat Pembelian
+</a>
+
+<a href="laporan.html" class="active">
+<span class="sidebar-icon">📄</span>
+Laporan
+</a>
+
+<div class="sidebar-title">LAINNYA</div>
+
+<a href="../index.html">
+<span class="sidebar-icon">🌐</span>
+Website
+</a>
+
+<a href="../landing pages/loginpelanggan.html">
+<span class="sidebar-icon">🚪</span>
+Logout
+</a>
+
+</div>
+
+</aside>
+
+<main class="dashboard-main">
+
+<header class="dashboard-header">
+
+<button class="sidebar-toggle" id="sidebarToggle">
+☰
+</button>
+
+<h2>Laporan Pembelian</h2>
+
+<div class="dashboard-user">
+
+<span>Siti Aminah</span>
+
+<div class="user-avatar">
+S
+</div>
+
+</div>
+
+</header>
+
+<div class="dashboard-content">
+
+<div class="report-filter">
+
+<div class="form-group">
+
+<label>Dari Tanggal</label>
+
+<input
+type="date"
+value="2026-08-01">
+
+</div>
+
+<div class="form-group">
+
+<label>Sampai Tanggal</label>
+
+<input
+type="date"
+value="2026-08-16">
+
+</div>
+
+<button
+class="btn btn-primary"
+onclick="alert('Laporan berhasil difilter')">
+Tampilkan
+</button>
+
+<button
+class="btn btn-outline"
+onclick="window.print()">
+Cetak
+</button>
+
+</div>
+
+<div class="report-total">
+
+<span>Total Pembelian</span>
+
+<strong>
+Rp1.850.000
+</strong>
+
+</div>
+
+<div class="stat-grid">
+
+<div class="stat-card">
+
+<h3>Total Transaksi</h3>
+
+<strong>
+12
+</strong>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Produk Dibeli</h3>
+
+<strong>
+27
+</strong>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Total Diskon</h3>
+
+<strong>
+Rp175.000
+</strong>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Pesanan Selesai</h3>
+
+<strong>
+11
+</strong>
+
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<div class="dashboard-card-header">
+
+<h3>Rincian Pembelian</h3>
+
+</div>
+
+<div class="table-wrapper">
+
+<table class="data-table">
+
+<thead>
+
+<tr>
+<th>No</th>
+<th>Invoice</th>
+<th>Tanggal</th>
+<th>Produk</th>
+<th>Total</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>1</td>
+
+<td>
+<strong>#INV001</strong>
+</td>
+
+<td>16-08-2026</td>
+
+<td>
+Natural Shampoo
+</td>
+
+<td>
+Rp175.000
+</td>
+
+<td>
+<span class="badge-status status-success">
+Selesai
+</span>
+</td>
+
+</tr>
+
+<tr>
+
+<td>2</td>
+
+<td>
+<strong>#INV009</strong>
+</td>
+
+<td>10-08-2026</td>
+
+<td>
+Natural Conditioner
+</td>
+
+<td>
+Rp250.000
+</td>
+
+<td>
+<span class="badge-status status-info">
+Dikirim
+</span>
+</td>
+
+</tr>
+
+<tr>
+
+<td>3</td>
+
+<td>
+<strong>#INV007</strong>
+</td>
+
+<td>03-08-2026</td>
+
+<td>
+Hair Treatment Mask
+</td>
+
+<td>
+Rp95.000
+</td>
+
+<td>
+<span class="badge-status status-success">
+Selesai
+</span>
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<script src="../assets/js/app.js"></script>
+
+<script>
+
+document.getElementById("sidebarToggle")
+.addEventListener("click", function () {
+
+document.getElementById("customerSidebar")
+.classList.toggle("show");
+
+});
+
+</script>
+
 </body>
 </html>
